@@ -1,0 +1,159 @@
+:root {
+  --bg-color: rgba(0, 0, 0, 0.6);
+  --text-color: white;
+  --card-color: rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode {
+  --bg-color: rgba(255, 255, 255, 0.8);
+  --text-color: #222;
+  --card-color: rgba(0, 0, 0, 0.05);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url('pexels-muhammad.jpg'); /* Replace with real image */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-color);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.overlay {
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  padding: 0;
+  transition: background-color 0.4s ease;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8em;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+nav a .material-symbols-outlined {
+  margin-right: 5px;
+  font-size: 20px;
+}
+
+#menu-toggle,
+#mode-toggle {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 26px;
+  cursor: pointer;
+  display: none;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h2 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+.search-box {
+  margin-top: 20px;
+}
+
+input[type="text"] {
+  padding: 10px;
+  width: 300px;
+  border: none;
+  border-radius: 5px;
+}
+
+/* Menu Section */
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.menu-item {
+  background: var(--card-color);
+  padding: 15px;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  #menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  nav {
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: none;
+    animation: fadeSlideDown 0.3s ease forwards;
+  }
+
+  #nav-container.active nav {
+    display: flex;
+  }
+
+  nav a {
+    margin: 10px 0;
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
